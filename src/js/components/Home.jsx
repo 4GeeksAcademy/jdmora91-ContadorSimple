@@ -1,28 +1,31 @@
-import React from "react";
+import React from 'react';
 
-//include images into your bundle
-import rigoImage from "../../img/rigo-baby.jpg";
 
-//create your first component
-const Home = () => {
-	return (
-		<div className="text-center">
-            
-
-			<h1 className="text-center mt-5">Hello Rigo!</h1>
-			<p>
-				<img src={rigoImage} />
-			</p>
-			<a href="#" className="btn btn-success">
-				If you see this green button... bootstrap is working...
-			</a>
-			<p>
-				Made by{" "}
-				<a href="http://www.4geeksacademy.com">4Geeks Academy</a>, with
-				love!
-			</p>
-		</div>
-	);
+const digitalStyle = {
+  fontFamily: "'Courier New', monospace",
+  fontSize: "10rem",
+  color: "#eff0ed25",
+  backgroundColor: "#060533ea",
+  padding: "20px",
+  borderRadius: "10px",
+  boxShadow: "0 0 20px rgba(167, 66, 36, 1)",
+  display: "inline-block",
+  textShadow: "0 0 5px #041546e8, 0 0 10px #fafafaff" 
 };
+
+function Home({ segundos }) {
+
+  const formatoLED = (num) => {
+    return String(num).padStart(6, '0');
+  };
+
+  return (
+    <div style={{ textAlign: "center", marginTop: "50px" }}>
+      <div style={digitalStyle}>
+        {formatoLED(segundos)}
+      </div>
+    </div>
+  );
+}
 
 export default Home;
